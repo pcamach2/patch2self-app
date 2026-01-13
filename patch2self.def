@@ -1,0 +1,16 @@
+Bootstrap: docker
+From: python:3.10-slim
+
+%files
+	generate_bval_file.py /opt/generate_bval_file.py
+	denoise.sh /opt/denoise.sh
+
+%post
+
+	pip install dipy
+
+%runscript
+
+	echo "Running DIPY Patch2Self"
+	exec bash /opt/denoise.sh "$@"
+
